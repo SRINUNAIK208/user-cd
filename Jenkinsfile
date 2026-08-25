@@ -11,7 +11,7 @@ pipeline {
         REGION = 'us-east-1'
         ACC_ID = '388343452532'
         project = 'roboshop'
-        component = 'catalogue'
+        component = 'user'
        
 
     }
@@ -24,10 +24,10 @@ pipeline {
             steps{
                 withAWS(credentials: 'aws-cred', region: 'us-east-1'){
                     sh """
-                      aws eks update-kubeconfig --region ${region} -name ${project}
+                      aws eks update-kubeconfig --region ${region} --name ${project}
                       kubectl get nodes
-                      sed -i "s/IMAGE_VERSION/${params.appVersion}/g" values-${params.deploy}.yaml
-                      helm upgrade --install ${component} -f values-${params.deploy}.yaml -n ${project}
+                      sed -i "s/IMAGE_VERSION/${params.appVersion}/g" values-${params.deploy_to}.yaml
+                      helm upgrade --install ${component} -f values-${params.deploy_to}.yaml -n ${project}
                     """
                 }
             }
